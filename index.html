@@ -5,9 +5,211 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nikki Readz All Day | Free Reading Tracker</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  background: url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da') no-repeat center center fixed;
+  background-size: cover;
+}
+
+.overlay {
+  background: linear-gradient(rgba(60,0,110,0.88), rgba(25,0,60,0.95));
+  min-height: 100vh;
+  width: 100%;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 18px;
+}
+
+/* MOBILE FIRST */
+@media (max-width: 768px) {
+  .brand-title { font-size: 2.2rem !important; }
+  .hero p { font-size: 1rem !important; }
+  .logo-wrap img { max-width: 200px; }
+}
+
+.logo-wrap { text-align: center; margin-bottom: 10px; }
+.logo-wrap img { max-width: 260px; width: 100%; }
+
+.brand-title {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-bottom: 8px;
+}
+
+.hero { text-align: center; }
+.hero p { max-width: 650px; margin: auto; font-size: 1.1rem; opacity: .9; }
+
+.form-box {
+  margin-top: 30px;
+  background: rgba(35, 10, 70, 0.92);
+  padding: 26px;
+  border-radius: 16px;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+input { width: 100%; padding: 13px; border-radius: 10px; border: none; margin-bottom: 12px; }
+
+button {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg,#7c3aed,#c084fc);
+  color: #160027;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.features {
+  margin-top: 70px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(35, 10, 70, 0.9);
+  padding: 22px;
+  border-radius: 16px;
+}
+
+.cta-reviews { margin-top: 80px; text-align: center; }
+
+.footer { text-align: center; margin-top: 100px; opacity: .7; font-size: .9rem; }
+
+/* EMAIL POPUP */
+.popup-overlay {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.popup-box {
+  background: #240045;
+  padding: 28px;
+  border-radius: 18px;
+  max-width: 350px;
+  text-align: center;
+}
+
+.close-btn {
+  margin-top: 10px;
+  background: transparent;
+  color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- EMAIL POPUP -->
+<div class="popup-overlay" id="emailPopup">
+  <div class="popup-box">
+    <h2>💜 Free Reading Tracker</h2>
+    <p>Track goals, ratings & cozy reading sessions.</p>
+    <form action="https://formspree.io/f/YOURFORMID" method="POST">
+      <input type="email" name="email" placeholder="Enter your email" required>
+      <button type="submit">Send It To Me</button>
+    </form>
+    <button class="close-btn" onclick="closePopup()">Maybe later</button>
+  </div>
+</div>
+
+<div class="overlay">
+<div class="container">
+
+<div class="logo-wrap">
+<img src="assets/nikki-logo.png" alt="Nikki Readz All Day Logo">
+</div>
+
+<h1 class="brand-title">Nikki Readz All Day</h1>
+
+<section class="hero">
+<p>BookTok bestie 💜 Grab my FREE Reading Tracker and join my cozy reader list.</p>
+
+<div class="form-box">
+<form action="https://formspree.io/f/YOURFORMID" method="POST">
+<input type="email" name="email" placeholder="Enter your email" required>
+<button type="submit">Get The Free Tracker</button>
+</form>
+</div>
+</section>
+
+<section class="features">
+<div class="card"><h3>📚 Track Reading Goals</h3><p>Monthly goals + yearly challenges.</p></div>
+<div class="card"><h3>⭐ Rate Every Book</h3><p>Never forget your favorites.</p></div>
+<div class="card"><h3>💜 Cozy Reader Community</h3><p>Join BookTok readers who love vibes + stories.</p></div>
+</section>
+
+<section class="cta-reviews">
+<h2>📖 Visit My Review Library</h2>
+<p>See full reviews + buy links.</p>
+<a href="reviews.html"><button>Open Reviews Page</button></a>
+</section>
+
+<div class="footer">
+<p>© 2026 Nikki Readz All Day</p>
+</div>
+
+</div>
+</div>
+
+<script>
+// Popup Trigger
+setTimeout(() => {
+  document.getElementById('emailPopup').style.display = 'flex';
+}, 8000);
+
+function closePopup() {
+  document.getElementById('emailPopup').style.display = 'none';
+}
+</script>
+
+<!-- ================= REVIEWS PAGE TEMPLATE =================
+SAVE THIS AS: reviews.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nikki Readz All Day | Reviews</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Inter;background:#12001f;color:white;padding:20px}
+.review-card{background:#240045;padding:18px;border-radius:14px;margin-bottom:20px}
+.buy-btn{background:#8b5cf6;color:black;padding:10px;border-radius:10px;text-decoration:none;display:inline-block}
+</style>
 </head>
 <body>
-<h1>Nikki Readz All Day</h1>
-<p>Main landing page file loaded successfully. Upload full styled version from canvas if editing further.</p>
+<h1>Nikki Readz All Day — Reviews</h1>
+
+<div class="review-card">
+<h3>Heir Of Fire — Sarah J Maas</h3>
+<p>🔥 Emotional. Powerful. 5 stars.</p>
+<a class="buy-btn" href="YOUR_AFFILIATE_LINK">Buy This Book</a>
+</div>
+
+</body>
+</html>
+============================================================== -->
+
 </body>
 </html>
